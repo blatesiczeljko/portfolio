@@ -1,0 +1,23 @@
+# Tajne
+.env
+!frontend/.env
+*.local
+
+# Node / Vue
+node_modules/
+frontend/dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Server runtime
+certbot-www/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

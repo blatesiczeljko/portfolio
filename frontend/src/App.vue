@@ -1,0 +1,23 @@
+<script setup>
+import { RouterLink, RouterView } from 'vue-router'
+</script>
+
+<template>
+  <header>
+    <nav>
+      <RouterLink to="/">Projects</RouterLink>
+      <RouterLink to="/about">About</RouterLink>
+    </nav>
+  </header>
+  <main>
+    <RouterView />
+  </main>
+</template>
+
+<style>
+body { margin: 0; font-family: system-ui, sans-serif; }
+header { padding: 1rem 2rem; border-bottom: 1px solid #eee; }
+nav { display: flex; gap: 1.5rem; }
+nav a.router-link-exact-active { font-weight: bold; }
+main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+</style>
