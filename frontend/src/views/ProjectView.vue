@@ -1,15 +1,16 @@
-<script setup>
+<script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { getProject, featuredImage } from '@/services/wp'
+import type { WpPost } from '@/types/wordpress'
 
 const route = useRoute()
-const project = ref(null)
+const project = ref<WpPost | null>(null)
 const loading = ref(true)
 
 onMounted(async () => {
   try {
-    project.value = await getProject(route.params.slug)
+    project.value = await getProject(route.params.slug as string)
   } catch {
     project.value = null
   } finally {

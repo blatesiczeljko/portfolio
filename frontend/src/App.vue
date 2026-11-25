@@ -1,5 +1,22 @@
-<script setup>
-import { RouterLink, RouterView } from 'vue-router'
+<script setup lang="ts">
+  import { ref, onMounted } from 'vue'
+  import { RouterLink } from 'vue-router'
+  import { getProjects, featuredImage } from '@/services/wp'
+  import type { WpPost } from '@/types/wordpress'
+
+  const projects = ref<WpPost[]>([])
+  const loading = ref(true)
+  const error = ref<string | null>(null)
+
+  onMounted(async () => {
+    try {
+      projects.value = await getProjects()
+    } catch {
+      error.value = 'Projects are currently unavailable.'
+    } finally {
+      loading.value = false
+    }
+  })
 </script>
 
 <template>

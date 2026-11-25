@@ -1,11 +1,12 @@
-<script setup>
+<script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import { getProjects, featuredImage } from '@/services/wp'
+import type { WpPost } from '@/types/wordpress'
 
-const projects = ref([])
+const projects = ref<WpPost[]>([])
 const loading = ref(true)
-const error = ref(null)
+const error = ref<string | null>(null)
 
 onMounted(async () => {
   try {

@@ -1,8 +1,9 @@
-<script setup>
+<script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { getPage } from '@/services/wp'
+import type { WpPage } from '@/types/wordpress'
 
-const page = ref(null)
+const page = ref<WpPage | null>(null)
 const loading = ref(true)
 
 onMounted(async () => {
