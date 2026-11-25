@@ -1,8 +1,5 @@
 <script setup lang="ts">
-  import { ref, onMounted } from 'vue'
-  import { RouterLink } from 'vue-router'
-  import { getProjects, featuredImage } from '@/services/wp'
-  import type { WpPost } from '@/types/wordpress'
+  import { RouterLink, RouterView } from 'vue-router'
 
   const projects = ref<WpPost[]>([])
   const loading = ref(true)
