@@ -1,19 +1,5 @@
 <script setup lang="ts">
-  import { RouterLink, RouterView } from 'vue-router'
-
-  const projects = ref<WpPost[]>([])
-  const loading = ref(true)
-  const error = ref<string | null>(null)
-
-  onMounted(async () => {
-    try {
-      projects.value = await getProjects()
-    } catch {
-      error.value = 'Projects are currently unavailable.'
-    } finally {
-      loading.value = false
-    }
-  })
+import { RouterLink, RouterView } from 'vue-router'
 </script>
 
 <template>
