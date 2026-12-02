@@ -20,8 +20,8 @@ onMounted(async () => {
 <template>
   <p v-if="loading">Loading...</p>
   <p v-else-if="!page">Page not found.</p>
-  <article v-else>
-    <h1 v-html="page.title.rendered"></h1>
-    <div v-html="page.content.rendered"></div>
+  <article v-else class="mx-auto max-w-3xl">
+    <h1 class="text-4xl font-bold sm:text-5xl" v-html="page.title.rendered"></h1>
+    <div class="prose prose-lg mt-8 max-w-none" v-html="page.content.rendered"></div>
   </article>
 </template>

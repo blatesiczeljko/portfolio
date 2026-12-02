@@ -20,19 +20,23 @@ onMounted(async () => {
 </script>
 
 <template>
-  <article>
-    <RouterLink to="/">← All projects</RouterLink>
-    <p v-if="loading">Loading...</p>
-    <p v-else-if="!project">Project not found.</p>
+  <article class="mx-auto max-w-3xl">
+    <RouterLink to="/" class="text-sm font-medium text-brand hover:underline">
+      ← All projects
+    </RouterLink>
+
+    <p v-if="loading" class="mt-6">Loading...</p>
+    <p v-else-if="!project" class="mt-6">Project not found.</p>
+
     <template v-else>
-      <h1 v-html="project.title.rendered"></h1>
+      <h1 class="mt-6 text-4xl font-bold sm:text-5xl" v-html="project.title.rendered"></h1>
       <img
         v-if="featuredImage(project)"
         :src="featuredImage(project)"
         :alt="project.title.rendered"
-        class="cover"
+        class="my-8 w-full rounded-2xl"
       />
-      <div v-html="project.content.rendered"></div>
+      <div class="prose prose-lg max-w-none" v-html="project.content.rendered"></div>
     </template>
   </article>
 </template>
