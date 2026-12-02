@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  /* Fontovi */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Boje */
+  --color-ink: #14213d;        /* naslovi */
+  --color-body: #4a5568;       /* tekst */
+  --color-paper: #cba13c;      /* pozadina stranice */
+  --color-card: #fbfaf6;       /* pozadina kartica */
+  --color-line: #dcd6c8;       /* ivice */
+  --color-brand: #1f7a70;      /* glavna boja (teal) */
+  --color-brand-soft: #f2e8e6; /* svijetla teal pozadina */
+  --color-accent: #e9a23b;     /* akcent (narandžasta) */
+  --color-night: #0f1b2d;      /* tamne sekcije */
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-body antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display text-ink;
+  }
+}

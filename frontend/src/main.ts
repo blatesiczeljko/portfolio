@@ -1,3 +1,6 @@
+import '@fontsource-variable/inter'
+import '@fontsource-variable/space-grotesk'
+import './assets/main.css'
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
