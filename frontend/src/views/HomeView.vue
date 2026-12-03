@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import { getProjects, featuredImage } from '@/services/wp'
 import type { WpPost } from '@/types/wordpress'
@@ -7,6 +7,13 @@ import type { WpPost } from '@/types/wordpress'
 const projects = ref<WpPost[]>([])
 const loading = ref(true)
 const error = ref<string | null>(null)
+
+const cardWidth = computed(() => {
+  const n = projects.value.length
+  if (n === 1) return 'w-full max-w-2xl'
+  if (n === 2) return 'w-full sm:w-[calc(50%-0.75rem)]'
+  return 'w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]'
+})
 
 onMounted(async () => {
   try {
@@ -21,17 +28,18 @@ onMounted(async () => {
 
 <template>
   <section>
-    <h1 class="mb-10 text-4xl font-bold sm:text-5xl">Projects</h1>
+    <h1 class="mb-10 text-center text-4xl font-bold sm:text-5xl">Projects</h1>
 
     <p v-if="loading">Loading...</p>
     <p v-else-if="error" class="text-red-700">{{ error }}</p>
     <p v-else-if="!projects.length">No projects yet.</p>
 
-    <div v-else class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div v-else class="flex flex-wrap justify-center gap-6">
       <RouterLink
         v-for="p in projects"
         :key="p.id"
         :to="`/projects/${p.slug}`"
+        :class="cardWidth"
         class="group block overflow-hidden rounded-2xl border border-line bg-card transition duration-200 hover:-translate-y-1 hover:shadow-lg"
       >
         <img
