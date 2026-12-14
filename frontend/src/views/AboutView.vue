@@ -22,6 +22,9 @@ onMounted(async () => {
   <p v-else-if="!page">Page not found.</p>
   <article v-else class="mx-auto max-w-3xl">
     <h1 class="text-4xl font-bold sm:text-5xl" v-html="page.title.rendered"></h1>
-    <div class="prose prose-lg mt-8 max-w-none" v-html="page.content.rendered"></div>
+    <div
+        class="prose prose-lg max-w-none prose-headings:font-display prose-headings:text-ink prose-a:text-brand"
+        v-html="page.content.rendered"
+    ></div>
   </article>
 </template>

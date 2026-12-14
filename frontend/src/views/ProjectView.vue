@@ -36,15 +36,10 @@ onMounted(async () => {
         :alt="project.title.rendered"
         class="my-8 w-full rounded-2xl"
       />
-      <div class="prose prose-lg max-w-none" v-html="project.content.rendered"></div>
+      <div
+        class="prose prose-lg max-w-none prose-headings:font-display prose-headings:text-ink prose-a:text-brand"
+        v-html="project.content.rendered"
+      ></div>
     </template>
   </article>
 </template>
-
-<style scoped>
-.cover {
-  width: 100%;
-  border-radius: 8px;
-  margin: 1rem 0;
-}
-</style>
