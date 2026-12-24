@@ -1,0 +1,12 @@
+# Željko Blatešić – Portfolio
+
+> Personal portfolio of Željko Blatešić: web development, workflow automation and AI integrations. Built with Vue 3, TypeScript and Tailwind CSS on the frontend, a Python FastAPI backend, and WordPress as a headless CMS, deployed with Docker Compose and Nginx.
+
+## Pages
+
+- [Projects](https://zeljko-portfolio.duckdns.org/): Selected projects with descriptions, images and videos
+- [About](https://zeljko-portfolio.duckdns.org/about): Background, skills and experience
+
+## Source code
+
+- [GitHub repository](https://github.com/blatesiczeljko/portfolio): Monorepo with frontend, backend and infrastructure
