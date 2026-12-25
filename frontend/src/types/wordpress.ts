@@ -31,3 +31,28 @@ export interface WpCategory {
   slug: string
   name: string
 }
+
+export interface AcfImage {
+  id: number
+  url: string
+  alt: string
+  width: number
+  height: number
+  sizes: Record<string, string | number>
+}
+
+export interface HomeFields {
+  hero_greeting: string
+  hero_intro: string
+  hero_photo: AcfImage | false | null
+  full_name: string
+  job_title: string
+  bio: string
+  contact_location: string
+  contact_phone: string
+  contact_email: string
+}
+
+export interface WpHomePage {
+  acf: HomeFields
+}
