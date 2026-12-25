@@ -1,4 +1,4 @@
-import type { WpCategory, WpPage, WpPost } from '@/types/wordpress'
+import type { WpCategory, WpPage, WpPost, WpHomePage, HomeFields, AcfImage } from '@/types/wordpress'
 
 const WP = import.meta.env.VITE_WP_API
 
@@ -27,4 +27,17 @@ export async function getPage(slug: string): Promise<WpPage | null> {
 
 export function featuredImage(post: WpPost): string | undefined {
   return post._embedded?.['wp:featuredmedia']?.[0]?.source_url
+}
+
+export async function getHome(): Promise<HomeFields | null> {
+  const pages = await get<WpHomePage[]>('/pages?slug=home&acf_format=standard&_fields=acf')
+  return pages[0]?.acf ?? null
+}
+
+export function acfSrcset(img: AcfImage): string {
+  const names = ['medium', 'medium_large', 'large', '1536x1536']
+  return names
+    .filter((n) => typeof img.sizes[n] === 'string')
+    .map((n) => `${img.sizes[n]} ${img.sizes[`${n}-width`]}w`)
+    .join(', ')
 }
