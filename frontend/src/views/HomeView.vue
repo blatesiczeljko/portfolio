@@ -59,7 +59,7 @@ onMounted(async () => {
             class="text-xl font-semibold transition-colors group-hover:text-brand"
             v-html="p.title.rendered"
             ></h2>
-            <div class="mt-2 text-sm leading-relaxed" v-html="p.excerpt.rendered"></div>
+            <div class="mt-2 line-clamp-3 text-sm leading-relaxed" v-html="p.excerpt.rendered"></div>
           </div>
         </RouterLink>
       </div>
