@@ -18,52 +18,51 @@ const cardWidth = computed(() => {
 })
 
 onMounted(async () => {
-  getHome()
-    .then((data) => (home.value = data))
-    .catch(() => (home.value = null))
+  const [homeRes, projectsRes] = await Promise.allSettled([getHome(), getProjects()])
 
-  try {
-    projects.value = await getProjects()
-  } catch {
-    error.value = 'Projects are currently unavailable.'
-  } finally {
-    loading.value = false
-  }
+  if (homeRes.status === 'fulfilled') home.value = homeRes.value
+  if (projectsRes.status === 'fulfilled') projects.value = projectsRes.value
+  else error.value = 'Projects are currently unavailable.'
+
+  loading.value = false
 })
 </script>
 
 <template>
-  <HeroSection v-if="home" :home="home" />
-  <section>
-    <h2 class="mb-10 text-center text-4xl font-bold sm:text-5xl">Projects</h2>
+  <p v-if="loading" class="py-24 text-center">Loading...</p>
 
-    <p v-if="loading">Loading...</p>
-    <p v-else-if="error" class="text-red-700">{{ error }}</p>
-    <p v-else-if="!projects.length">No projects yet.</p>
+  <template v-else>
+    <HeroSection v-if="home" :home="home" />
+    <section>
+      <h2 class="mb-10 text-center text-4xl font-bold sm:text-5xl">Projects</h2>
 
-    <div v-else class="flex flex-wrap justify-center gap-6">
-      <RouterLink
-        v-for="p in projects"
-        :key="p.id"
-        :to="`/projects/${p.slug}`"
-        :class="cardWidth"
-        class="group block overflow-hidden rounded-2xl border border-line bg-card transition duration-200 hover:-translate-y-1 hover:shadow-lg"
-      >
-        <img
-          v-if="featuredImage(p)"
-          :src="featuredImage(p)"
-          :alt="p.title.rendered"
-          class="aspect-video w-full object-cover"
-          loading="lazy"
-        />
-        <div class="p-5">
-          <h2
+      <p v-if="error" class="text-red-700">{{ error }}</p>
+      <p v-else-if="!projects.length">No projects yet.</p>
+
+      <div v-else class="flex flex-wrap justify-center gap-6">
+        <RouterLink
+          v-for="p in projects"
+          :key="p.id"
+          :to="`/projects/${p.slug}`"
+          :class="cardWidth"
+          class="group block overflow-hidden rounded-2xl border border-line bg-card transition duration-200 hover:-translate-y-1 hover:shadow-lg"
+        >
+          <img
+            v-if="featuredImage(p)"
+            :src="featuredImage(p)"
+            :alt="p.title.rendered"
+            class="aspect-video w-full object-cover"
+            loading="lazy"
+          />
+          <div class="p-5">
+            <h2
             class="text-xl font-semibold transition-colors group-hover:text-brand"
             v-html="p.title.rendered"
-          ></h2>
-          <div class="mt-2 text-sm leading-relaxed" v-html="p.excerpt.rendered"></div>
-        </div>
-      </RouterLink>
-    </div>
-  </section>
+            ></h2>
+            <div class="mt-2 text-sm leading-relaxed" v-html="p.excerpt.rendered"></div>
+          </div>
+        </RouterLink>
+      </div>
+    </section>
+  </template>
 </template>
