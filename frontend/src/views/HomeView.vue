@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { getProjects, getHome, featuredImage } from '@/services/wp'
+import type { WpPost, HomeFields } from '@/types/wordpress'
+import HeroSection from '@/components/HeroSection.vue'
 import { ref, computed, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
-import { getProjects, featuredImage } from '@/services/wp'
-import type { WpPost } from '@/types/wordpress'
 
+const home = ref<HomeFields | null>(null)
 const projects = ref<WpPost[]>([])
 const loading = ref(true)
 const error = ref<string | null>(null)
@@ -16,6 +18,10 @@ const cardWidth = computed(() => {
 })
 
 onMounted(async () => {
+  getHome()
+    .then((data) => (home.value = data))
+    .catch(() => (home.value = null))
+
   try {
     projects.value = await getProjects()
   } catch {
@@ -27,8 +33,9 @@ onMounted(async () => {
 </script>
 
 <template>
+  <HeroSection v-if="home" :home="home" />
   <section>
-    <h1 class="mb-10 text-center text-4xl font-bold sm:text-5xl">Projects</h1>
+    <h2 class="mb-10 text-center text-4xl font-bold sm:text-5xl">Projects</h2>
 
     <p v-if="loading">Loading...</p>
     <p v-else-if="error" class="text-red-700">{{ error }}</p>
@@ -60,25 +67,3 @@ onMounted(async () => {
     </div>
   </section>
 </template>
-
-<style scoped>
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.5rem;
-}
-.card {
-  display: block;
-  padding: 1rem;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  color: inherit;
-  text-decoration: none;
-}
-.card img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 4px;
-}
-</style>
