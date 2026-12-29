@@ -8,11 +8,17 @@ async function get<T>(path: string): Promise<T> {
   return res.json() as Promise<T>
 }
 
+function projectOrder(p: WpPost): number {
+  const n = Number(p.acf?.display_order)
+  return Number.isFinite(n) && n > 0 ? n : Number.MAX_SAFE_INTEGER
+}
+
 export async function getProjects(): Promise<WpPost[]> {
   const cats = await get<WpCategory[]>('/categories?slug=projects')
   const cat = cats[0]
   if (!cat) return []
-  return get<WpPost[]>(`/posts?categories=${cat.id}&_embed&per_page=50`)
+  const posts = await get<WpPost[]>(`/posts?categories=${cat.id}&_embed&per_page=50`)
+  return posts.sort((a, b) => projectOrder(a) - projectOrder(b))
 }
 
 export async function getProject(slug: string): Promise<WpPost | null> {
