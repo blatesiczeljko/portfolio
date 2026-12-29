@@ -14,6 +14,9 @@ export interface WpPost {
   title: Rendered
   excerpt: Rendered
   content: Rendered
+  acf?: {
+    display_order?: number | string | null
+  }
   _embedded?: {
     'wp:featuredmedia'?: WpMedia[]
   }
