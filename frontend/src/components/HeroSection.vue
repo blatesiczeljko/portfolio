@@ -12,7 +12,6 @@ const photoSrc = computed(() => {
   const medium = p.sizes['medium_large']
   return typeof medium === 'string' ? medium : p.url
 })
-const phoneHref = computed(() => `tel:${props.home.contact_phone.replace(/[^\d+]/g, '')}`)
 </script>
 
 <template>
@@ -31,12 +30,24 @@ const phoneHref = computed(() => `tel:${props.home.contact_phone.replace(/[^\d+]
 
       <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
         <li v-if="home.contact_location">{{ home.contact_location }}</li>
-        <li v-if="home.contact_phone">
-          <a :href="phoneHref" class="hover:text-brand">{{ home.contact_phone }}</a>
+        <li v-if="home.upwork_url">
+          <a
+            :href="home.upwork_url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline underline-offset-4 hover:text-brand"
+          >
+            Upwork
+          </a>
         </li>
-        <li v-if="home.contact_email">
-          <a :href="`mailto:${home.contact_email}`" class="hover:text-brand">
-            {{ home.contact_email }}
+        <li v-if="home.linkedin_url">
+          <a
+            :href="home.linkedin_url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline underline-offset-4 hover:text-brand"
+          >
+            LinkedIn
           </a>
         </li>
       </ul>

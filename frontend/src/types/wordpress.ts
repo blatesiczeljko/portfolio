@@ -49,8 +49,8 @@ export interface HomeFields {
   job_title: string
   bio: string
   contact_location: string
-  contact_phone: string
-  contact_email: string
+  upwork_url: string
+  linkedin_url: string
 }
 
 export interface WpHomePage {
