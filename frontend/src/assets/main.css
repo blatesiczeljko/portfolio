@@ -26,3 +26,53 @@
     @apply font-display font-semibold tracking-tight text-ink;
   }
 }
+
+/* WordPress block layouts.
+   Headless: WP's own block CSS is not loaded, so we style only the blocks we use. */
+@layer components {
+  .prose .wp-block-media-text {
+    display: grid;
+    grid-template-columns: 50% 1fr;
+    align-items: center;
+    gap: 2rem;
+  }
+  .prose .wp-block-media-text.has-media-on-the-right {
+    grid-template-columns: 1fr 50%;
+  }
+  .prose .wp-block-media-text.has-media-on-the-right .wp-block-media-text__media {
+    order: 2;
+  }
+  .prose .wp-block-media-text__media {
+    margin: 0;
+  }
+  .prose .wp-block-media-text__media img {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 1rem;
+  }
+  .prose .wp-block-media-text__content > :first-child {
+    margin-top: 0;
+  }
+
+  .prose .wp-block-columns {
+    display: flex;
+    gap: 2rem;
+  }
+  .prose .wp-block-column {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  @media (max-width: 767px) {
+    .prose .wp-block-media-text.is-stacked-on-mobile {
+      grid-template-columns: 1fr !important;
+    }
+    .prose .wp-block-media-text.is-stacked-on-mobile .wp-block-media-text__media {
+      order: 0;
+    }
+    .prose .wp-block-columns {
+      flex-direction: column;
+    }
+  }
+}
